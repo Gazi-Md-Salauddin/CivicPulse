@@ -14,7 +14,7 @@ export const uploadIssueImages = async (
     const uploadedImages: CloudinaryImage[] = [];
 
     try {
-        const userId = res.locals.session.user.id;
+        const userId = res.locals.user!.id;
         const { issueId } = req.params;
 
         const files = req.files as Express.Multer.File[];

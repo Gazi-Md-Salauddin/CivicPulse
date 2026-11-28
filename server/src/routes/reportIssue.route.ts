@@ -12,12 +12,10 @@ const router = Router();
 
 router.get("/location/search", searchIssueLocationController);
 
-router.use(requireAuth, requireCitizen);
-
-router.post("/", createIssueController);
-router.get("/", getIssuesController);
-router.get("/:issueId/history", getCitizenIssueHistoryController);
-router.get("/:issueId", getCitizenIssueDetailsController);
+router.post("/", requireAuth, createIssueController);
+router.get("/", requireAuth, requireCitizen, getIssuesController);
+router.get("/:issueId/history", requireAuth, requireCitizen, getCitizenIssueHistoryController);
+router.get("/:issueId", requireAuth, requireCitizen, getCitizenIssueDetailsController);
 
 
 export default router;

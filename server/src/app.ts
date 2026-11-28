@@ -15,6 +15,7 @@ import departmentRoutes from "./routes/admin.route.js";
 import managerDashboardRoutes from "./routes/manager.route.js";
 import adminUserRoutes from "./routes/adminUser.route.js";
 import adminIssueRoutes from "./routes/adminIssue.route.js";
+import adminAnalyticsRoutes from "./routes/adminAnalytics.route.js";
 
 const app: Express = express();
 
@@ -39,6 +40,8 @@ app.use("/api/issues", issueImageRoutes);
 app.use("/api/maintenance", maintenanceRoutes);
 
 app.use("/api/manager", managerDashboardRoutes);
+
+app.use("/api/admin/analytics", adminAnalyticsRoutes);
 
 app.use("/api/admin/users", adminUserRoutes);
 

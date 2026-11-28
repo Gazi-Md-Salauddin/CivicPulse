@@ -78,7 +78,7 @@ export const updateProfileController = async (
   req: Request,
   res: Response
 ) => {
-  const userId = res.locals.session.user.id;
+  const userId = res.locals.user.id;
   const name = typeof req.body?.name === "string" ? req.body.name.trim() : "";
   const address =
     typeof req.body?.address === "string" ? req.body.address.trim() : "";
