@@ -1,127 +1,200 @@
-# CivicPulse — Smart City Infrastructure Management Platform
+# 🌆 CivicPulse — Smart City Infrastructure Management Platform
 
-**Building Smarter, Safer & More Connected Cities.**
+> **Building Smarter, Safer & More Connected Cities.**  
+> A modern smart city platform that connects citizens, municipal authorities, and maintenance teams to report, monitor, manage, and resolve urban infrastructure issues efficiently.
 
-CivicPulse is an advanced Smart City Infrastructure Management Platform designed to improve urban services, strengthen citizen engagement, and help municipalities manage city operations through a unified digital platform.
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.5-3178C6?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss)](https://tailwindcss.com/)
+[![Node.js](https://img.shields.io/badge/Node.js-Backend-339933?style=for-the-badge&logo=nodedotjs)](https://nodejs.org/)
+[![Express.js](https://img.shields.io/badge/Express.js-5-000000?style=for-the-badge&logo=express)](https://expressjs.com/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge&logo=postgresql)](https://www.postgresql.org/)
 
-The platform aims to connect citizens, city authorities, and municipal services in one centralized ecosystem.
+[🌐 **Live Demo**](https://civicpulse-teal-nine.vercel.app) • [💻 **GitHub Repository**](https://github.com/Gazi-Md-Salauddin/CivicPulse)
 
-## Overview
+---
 
-CivicPulse provides a centralized environment where citizens can report urban issues, municipal authorities can manage city workflows, and users can monitor city infrastructure and incident information.
+## 💡 Why CivicPulse?
 
-Our goal is to make urban management more transparent, efficient, accessible, and responsive.
+Cities face everyday infrastructure challenges — damaged roads, broken streetlights, drainage problems, waste management issues, and more. Reporting these problems and tracking their resolution can be difficult without a centralized system.
 
-## Key Features
+**CivicPulse bridges that gap.**
 
-- **Citizen Reporting:** Report infrastructure problems and urban issues.
-- **City Workflows:** Organize and manage municipal operations.
-- **Live City Telemetry:** Monitor city infrastructure and operational data.
-- **Live Incident Map:** View reported incidents and their locations.
-- **Security & Trust:** Support secure access and responsible data management.
-- **Citizen Access:** Provide a centralized interface for citizen services.
+It provides a unified digital platform where citizens can report civic problems, administrators can manage operations, and maintenance staff can track and resolve assigned tasks.
 
-## Technology Stack
+### 👥 For Citizens
 
-### Frontend
-- Next.js
-- React.js
-- TypeScript
-- Tailwind CSS
+- **Easy Issue Reporting:** Submit infrastructure complaints with descriptions, images, and location details.
+- **Transparent Tracking:** Follow issue progress from submission to resolution.
+- **Real-Time Updates:** Stay informed about status changes and maintenance activities.
+- **Location-Based Reporting:** Identify where problems occur through map-based experiences.
+- **Better Civic Engagement:** Help build cleaner, safer, and more responsive communities.
 
-### Backend
-- Node.js
-- Express.js
-- TypeScript
+### 🏛️ For Administrators
 
-### Database
-- PostgreSQL
+- **Centralized Management:** Manage users, departments, issues, and maintenance staff.
+- **Smart Issue Management:** Review, assign, prioritize, and monitor reported problems.
+- **Department Management:** Organize municipal departments and their responsibilities.
+- **Operational Analytics:** Monitor issue statistics, resolution performance, and department activity.
+- **Administrative Control:** Manage workflows and oversee city maintenance operations.
 
-> Update the technology stack above to match the actual technologies used in your implementation.
+### 🛠️ For Maintenance Staff
 
-## Project Structure
+- **Assigned Work Management:** View and manage assigned maintenance tasks.
+- **Issue Details:** Access descriptions, locations, priorities, and supporting images.
+- **Work Progress Updates:** Update task status and record maintenance activities.
+- **Work History:** Review previously completed and assigned work.
+- **Work Notes:** Maintain records of work progress and important observations.
 
-```text
-CivicPulse/
-│
-├── client/             # Frontend application
-│
-├── server/             # Backend application
-│
-├── .gitignore
-├── README.md
-└── package.json
-```
+---
 
-## Getting Started
+## 🌟 Core Platform Highlights
 
-### Prerequisites
+1. **Unified Civic Dashboard** — Dedicated dashboards for citizens, administrators, and maintenance staff.
+2. **Issue Lifecycle Management** — Track reported problems through their maintenance workflow.
+3. **Department-Based Operations** — Organize city services through dedicated departments.
+4. **Maintenance Assignment System** — Connect reported issues with responsible maintenance teams.
+5. **Interactive Map Experience** — Support location-aware civic issue monitoring.
+6. **Analytics & Reporting** — Turn operational data into useful administrative insights.
+7. **Secure Authentication** — Protect platform access and role-based experiences.
+8. **Responsive User Interface** — Deliver a consistent experience across desktop and mobile devices.
 
-Make sure you have installed:
+---
 
-- Node.js
-- npm
-- Git
+## 🏗️ Technology Stack
+
+CivicPulse is built with a modern full-stack architecture focused on maintainability, scalability, and performance.
+
+| Layer | Technologies |
+|---|---|
+| Frontend | Next.js 16, React 19, TypeScript |
+| Styling & UI | Tailwind CSS v4, HeroUI |
+| Backend | Node.js, Express.js, TypeScript |
+| Database | PostgreSQL, Neon |
+| Authentication | Better Auth, JWT, JOSE |
+| File Management | Cloudinary, Multer |
+| Maps | Leaflet, React Leaflet |
+| Additional Tools | Three.js, Lenis |
+
+---
+
+## ⚙️ Getting Started
+
+Follow these steps to run CivicPulse locally.
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/CivicPulse.git
-```
-
-### 2. Navigate to the Project
-
-```bash
+git clone https://github.com/Gazi-Md-Salauddin/CivicPulse.git
 cd CivicPulse
 ```
 
-### 3. Setup Client
+### 2. Install Dependencies
+
+Install frontend dependencies:
 
 ```bash
 cd client
 npm install
-npm run dev
 ```
 
-### 4. Setup Server
-
-Open another terminal:
+Install backend dependencies:
 
 ```bash
-cd server
+cd ../server
 npm install
+```
+
+### 3. Configure Environment Variables
+
+Create the required environment files for both the client and server.
+
+Configure your database connection, authentication secrets, API settings, and any required third-party service credentials.
+
+Refer to the application configuration and source code for the exact environment variable names.
+
+### 4. Start the Backend
+
+From the `server` directory:
+
+```bash
 npm run dev
 ```
 
-### 5. Environment Variables
+### 5. Start the Frontend
 
-Create `.env` files inside the client and server directories according to your application configuration.
+From the `client` directory:
 
-Never commit environment variables or sensitive credentials to GitHub.
+```bash
+npm run dev
+```
 
-## Project Goals
+Open your browser and visit:
 
-- Improve communication between citizens and municipal authorities.
-- Make urban issue reporting more accessible.
-- Improve visibility into city infrastructure.
-- Support efficient municipal service management.
-- Build a scalable digital foundation for smarter cities.
-
-## Contribution
-
-Contributions, suggestions, and feedback are welcome.
-
-If you would like to contribute:
-
-1. Fork the repository.
-2. Create a new feature branch.
-3. Commit your changes.
-4. Open a Pull Request.
-
-## License
-
-This project is currently under development.
+```text
+http://localhost:3000
+```
 
 ---
 
-**CivicPulse — Empowering Cities Through Digital Innovation.**
+## 📜 Available Scripts
+
+### Frontend
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the Next.js development server |
+| `npm run build` | Build the production application |
+| `npm run start` | Start the production server |
+| `npm run lint` | Run ESLint |
+
+### Backend
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the backend in development mode |
+| `npm run build` | Compile TypeScript |
+| `npm run start` | Start the compiled server |
+| `npm run test` | Run the issue workflow tests |
+
+---
+
+## 🎯 Project Goals
+
+CivicPulse aims to make urban infrastructure management more transparent, accessible, and efficient by:
+
+- Simplifying communication between citizens and municipal authorities.
+- Improving accountability through issue tracking and work history.
+- Making maintenance operations easier to coordinate.
+- Helping administrators understand city infrastructure needs through analytics.
+- Supporting a more connected and responsive smart city ecosystem.
+
+---
+
+## 🚀 Future Improvements
+
+- Real-time notifications for issue updates and assignments.
+- Advanced GIS-based city monitoring.
+- More detailed performance analytics and reports.
+- Improved mobile experience and accessibility.
+- Expanded automation for maintenance workflows.
+- AI-assisted issue classification and prioritization.
+
+---
+
+
+## 👨‍💻 Developer
+
+**Gazi Md Salauddin**
+
+Full Stack Developer
+
+- GitHub: [@Gazi-Md-Salauddin](https://github.com/Gazi-Md-Salauddin)
+
+
+---
+
+<p align="center">
+  <strong>🌆 CivicPulse — Building Better Cities, Together.</strong>
+</p>
