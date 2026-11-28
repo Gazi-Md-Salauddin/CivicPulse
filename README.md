@@ -31,13 +31,20 @@ It provides a unified digital platform where citizens can report civic problems,
 - **Location-Based Reporting:** Identify where problems occur through map-based experiences.
 - **Better Civic Engagement:** Help build cleaner, safer, and more responsive communities.
 
-### 🏛️ For Administrators
+### 🏛️ For Administrator
 
 - **Centralized Management:** Manage users, departments, issues, and maintenance staff.
 - **Smart Issue Management:** Review, assign, prioritize, and monitor reported problems.
 - **Department Management:** Organize municipal departments and their responsibilities.
 - **Operational Analytics:** Monitor issue statistics, resolution performance, and department activity.
 - **Administrative Control:** Manage workflows and oversee city maintenance operations.
+
+### 🏢 For Department Managers
+- Department Overview: View department information and operational activities.
+- Issue Monitoring: Monitor issues assigned to the department.
+- Staff Coordination: Oversee maintenance staff and their assigned tasks.
+- Workload Management: Track pending, ongoing, and completed maintenance work.
+- Performance Insights: Monitor department-level issue resolution and work progress.
 
 ### 🛠️ For Maintenance Staff
 
