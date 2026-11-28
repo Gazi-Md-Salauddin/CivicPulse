@@ -23,6 +23,7 @@ import {
   UserCheck,
   X,
 } from "lucide-react";
+import RoleDropdown from "@/components/shared/RoleDropdown";
 
 type UserRole =
   | "admin"
@@ -63,12 +64,12 @@ const roles: UserRole[] = [
   "citizen",
 ];
 
-const roleLabels: Record<UserRole, string> = {
+const roleLabels = {
   admin: "Admin",
   department_manager: "Department Manager",
   maintenance_staff: "Maintenance Staff",
   citizen: "Citizen",
-};
+} as const satisfies Record<UserRole, string>;
 
 const roleStyles: Record<UserRole, string> = {
   admin: "bg-purple-50 text-purple-700",
@@ -92,8 +93,7 @@ export default function AdminUsersPage() {
   const [success, setSuccess] = useState("");
 
   const [search, setSearch] = useState("");
-  const [selectedRole, setSelectedRole] = useState("all");
-
+  const [selectedRole, setSelectedRole] = useState<UserRole | "all">("all");
   const [page, setPage] = useState(1);
   const [pagination, setPagination] = useState<Pagination>({
     total: 0,
@@ -153,7 +153,7 @@ export default function AdminUsersPage() {
     } finally {
       setLoading(false);
     }
-  }, [page, search, selectedRole]);
+  }, [page, selectedRole, search]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -465,19 +465,16 @@ export default function AdminUsersPage() {
                 </div>
 
                 {/* Role Filter */}
-                <select
-                  value={selectedRole}
-                  onChange={(e) => setSelectedRole(e.target.value)}
-                  className="rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-teal-600"
-                >
-                  <option value="all">All Roles</option>
-
-                  {roles.map((role) => (
-                    <option key={role} value={role}>
-                      {roleLabels[role]}
-                    </option>
-                  ))}
-                </select>
+                <RoleDropdown
+                  value={selectedRole === "all" ? "All" : roleLabels[selectedRole]}
+                  onChange={(role) =>
+                    setSelectedRole(
+                      role === "All"
+                        ? "all"
+                        : roles.find((userRole) => roleLabels[userRole] === role) ?? "all"
+                    )
+                  }
+                />
               </div>
             </div>
           </div>

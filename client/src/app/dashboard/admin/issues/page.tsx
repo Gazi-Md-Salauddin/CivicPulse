@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type ComponentProps } from "react";
 import {
   AlertCircle,
   ChevronLeft,
@@ -17,17 +17,8 @@ import {
   type AdminDepartmentOverview,
   type WorkflowIssue,
 } from "@/services/issue-workflow.service";
-
-const statuses = [
-  "All",
-  "Submitted",
-  "Under Review",
-  "Assigned",
-  "In Progress",
-  "Resolved",
-  "Closed",
-  "Rejected",
-];
+import TaskStatusDropdown from "@/components/shared/TaskStatusDropdown";
+import { Input } from "@heroui/react";
 
 const formatLabel = (value: string) =>
   value.replace(/_/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
@@ -222,7 +213,7 @@ export default function AdminIssueManagementPage() {
   const [page, setPage] = useState(1);
   const [total, setTotal] = useState(0);
   const [totalPages, setTotalPages] = useState(0);
-  const [status, setStatus] = useState("All");
+  const [status, setStatus] = useState<ComponentProps<typeof TaskStatusDropdown>["value"]>("All");
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [detailLoading, setDetailLoading] = useState(false);
@@ -381,12 +372,13 @@ export default function AdminIssueManagementPage() {
             )}
           </div>
 
-          <div className="flex flex-col gap-3 border-b border-gray-100 p-5 lg:flex-row">
-            <div className="relative flex-1">
+          <div className="flex flex-col gap-3 border-b border-gray-100 p-5 sm:flex-row sm:items-center">
+            <div className="relative w-full flex-1">
               <Search
                 size={17}
                 className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
               />
+
               <input
                 value={search}
                 onChange={(event) => {
@@ -397,21 +389,13 @@ export default function AdminIssueManagementPage() {
                 className="w-full rounded-lg border border-gray-200 py-2.5 pl-10 pr-3 text-sm outline-none focus:border-[#0F766E]"
               />
             </div>
-            <select
-              value={status}
-              onChange={(event) => {
-                setStatus(event.target.value);
-                setPage(1);
-              }}
-              className="rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-700"
-              aria-label="Filter by status"
-            >
-              {statuses.map((item) => (
-                <option key={item} value={item}>
-                  {item === "All" ? "All statuses" : item}
-                </option>
-              ))}
-            </select>
+
+            <div className="w-full sm:w-auto">
+              <TaskStatusDropdown
+                value={status}
+                onChange={setStatus}
+              />
+            </div>
           </div>
 
           {loading ? (

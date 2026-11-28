@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -18,16 +17,20 @@ import {
   ChevronLeft,
   ChevronRight,
   Landmark,
+  Trash,
 } from "lucide-react";
 
 import {
   apiRequest,
   parseApiResponse,
 } from "@/services/api";
+import DepartmentDropdown, {
+  type departmentFilter as DepartmentFilter,
+} from "@/components/shared/Departmentdropdown";
+import Deletemodal from "@/components/shared/Deletemodal";
+import { Button } from "@heroui/react";
 
-// ==============================
 // Types
-// ==============================
 
 type Department = {
   id: string;
@@ -49,9 +52,7 @@ type ApiResponse<T> = {
   data: T;
 };
 
-// ==============================
 // Initial Form
-// ==============================
 
 const initialForm: DepartmentForm = {
   name: "",
@@ -60,9 +61,7 @@ const initialForm: DepartmentForm = {
 
 const LIMIT = 8;
 
-// ==============================
 // Component
-// ==============================
 
 export default function DepartmentManagementPage() {
   const [departments, setDepartments] = useState<Department[]>([]);
@@ -74,7 +73,8 @@ export default function DepartmentManagementPage() {
   const [success, setSuccess] = useState("");
 
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState("all");
+  const [departmentFilter, setdepartmentFilter] =
+    useState<DepartmentFilter>("All");
 
   const [page, setPage] = useState(1);
 
@@ -87,9 +87,7 @@ export default function DepartmentManagementPage() {
 
   const [actionId, setActionId] = useState<string | null>(null);
 
-  // ==============================
   // Fetch Departments
-  // ==============================
 
   const fetchDepartments = useCallback(async () => {
     try {
@@ -120,9 +118,7 @@ export default function DepartmentManagementPage() {
     fetchDepartments();
   }, [fetchDepartments]);
 
-  // ==============================
   // Statistics
-  // ==============================
 
   const stats = useMemo(() => {
     const total = departments.length;
@@ -140,9 +136,7 @@ export default function DepartmentManagementPage() {
     };
   }, [departments]);
 
-  // ==============================
   // Search & Filtering
-  // ==============================
 
   const filteredDepartments = useMemo(() => {
     return departments.filter((department) => {
@@ -154,18 +148,16 @@ export default function DepartmentManagementPage() {
           .toLowerCase()
           .includes(searchValue);
 
-      const matchesFilter =
-        filter === "all" ||
-        (filter === "active" && department.is_active) ||
-        (filter === "inactive" && !department.is_active);
+      const matchesStatus =
+        departmentFilter === "All" ||
+        (departmentFilter === "Active" && department.is_active) ||
+        (departmentFilter === "Inactive" && !department.is_active);
 
-      return matchesSearch && matchesFilter;
+      return matchesSearch && matchesStatus;
     });
-  }, [departments, search, filter]);
+  }, [departments, search, departmentFilter]);
 
-  // ==============================
   // Pagination
-  // ==============================
 
   const totalPages = Math.max(
     1,
@@ -184,7 +176,7 @@ export default function DepartmentManagementPage() {
   // Reset pagination on filter changes
   useEffect(() => {
     setPage(1);
-  }, [search, filter]);
+  }, [search, departmentFilter]);
 
   // Keep page within valid range
   useEffect(() => {
@@ -193,9 +185,7 @@ export default function DepartmentManagementPage() {
     }
   }, [page, totalPages]);
 
-  // ==============================
   // Open Create Modal
-  // ==============================
 
   const openCreateModal = () => {
     setEditingDepartment(null);
@@ -205,9 +195,7 @@ export default function DepartmentManagementPage() {
     setModalOpen(true);
   };
 
-  // ==============================
   // Open Edit Modal
-  // ==============================
 
   const openEditModal = (department: Department) => {
     setEditingDepartment(department);
@@ -221,9 +209,7 @@ export default function DepartmentManagementPage() {
     setModalOpen(true);
   };
 
-  // ==============================
   // Close Modal
-  // ==============================
 
   const closeModal = () => {
     if (submitting) return;
@@ -234,9 +220,7 @@ export default function DepartmentManagementPage() {
     setError("");
   };
 
-  // ==============================
   // Create / Update Department
-  // ==============================
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -292,22 +276,11 @@ export default function DepartmentManagementPage() {
     }
   };
 
-  // ==============================
   // Deactivate Department
-  // ==============================
 
-  const handleDeactivate = async (department: Department) => {
-    if (!department.is_active) return;
-
-    const confirmed = window.confirm(
-      `Are you sure you want to deactivate ${department.name}?`
-    );
-
-    if (!confirmed) return;
-
+  const handleDelete = async (department: Department) => {
     try {
       setActionId(department.id);
-
       setError("");
       setSuccess("");
 
@@ -320,32 +293,27 @@ export default function DepartmentManagementPage() {
 
       await parseApiResponse<ApiResponse<Department>>(response);
 
-      setSuccess("Department deactivated successfully.");
+      setSuccess("Department deleted successfully.");
 
       await fetchDepartments();
     } catch (err) {
       setError(
         err instanceof Error
           ? err.message
-          : "Failed to deactivate department."
+          : "Failed to delete department."
       );
     } finally {
       setActionId(null);
     }
   };
 
-  // ==============================
   // Refresh
-  // ==============================
 
   const handleRefresh = async () => {
     setSuccess("");
     await fetchDepartments();
   };
 
-  // ==============================
-  // Render
-  // ==============================
 
   return (
     <main className="min-h-screen bg-slate-50 p-4 sm:p-6 lg:p-8">
@@ -395,7 +363,7 @@ export default function DepartmentManagementPage() {
           </div>
         </div>
 
-        {/* Error Notification */}
+        {/* Error */}
 
         {error && !modalOpen && (
           <div className="flex items-center gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
@@ -415,7 +383,7 @@ export default function DepartmentManagementPage() {
           </div>
         )}
 
-        {/* Success Notification */}
+        {/* Success */}
 
         {success && (
           <div className="flex items-center gap-3 rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-700">
@@ -482,12 +450,11 @@ export default function DepartmentManagementPage() {
                 </p>
               </div>
 
-              <div className="flex flex-col gap-3 sm:flex-row">
+              <div className="flex w-full flex-col gap-3 sm:flex-row lg:w-auto">
 
                 {/* Search */}
 
-                <div className="relative">
-
+                <div className="relative w-full flex-1">
                   <Search
                     size={17}
                     className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
@@ -497,22 +464,18 @@ export default function DepartmentManagementPage() {
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search department..."
-                    className="w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-100 sm:w-64"
+                    className="w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
                   />
-
                 </div>
 
                 {/* Filter */}
 
-                <select
-                  value={filter}
-                  onChange={(e) => setFilter(e.target.value)}
-                  className="rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-teal-600"
-                >
-                  <option value="all">All Departments</option>
-                  <option value="active">Active</option>
-                  <option value="inactive">Inactive</option>
-                </select>
+                <div className="w-full sm:w-44 sm:shrink-0">
+                  <DepartmentDropdown
+                    value={departmentFilter}
+                    onChange={setdepartmentFilter}
+                  />
+                </div>
 
               </div>
             </div>
@@ -642,12 +605,12 @@ export default function DepartmentManagementPage() {
 
                         {department.created_at
                           ? new Date(
-                              department.created_at
-                            ).toLocaleDateString("en-BD", {
-                              day: "numeric",
-                              month: "short",
-                              year: "numeric",
-                            })
+                            department.created_at
+                          ).toLocaleDateString("en-BD", {
+                            day: "numeric",
+                            month: "short",
+                            year: "numeric",
+                          })
                           : "N/A"}
 
                       </td>
@@ -657,19 +620,17 @@ export default function DepartmentManagementPage() {
                       <td className="px-5 py-4">
 
                         <span
-                          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ${
-                            department.is_active
-                              ? "bg-teal-50 text-teal-700"
-                              : "bg-red-50 text-red-700"
-                          }`}
+                          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ${department.is_active
+                            ? "bg-teal-50 text-teal-700"
+                            : "bg-red-50 text-red-700"
+                            }`}
                         >
 
                           <span
-                            className={`h-1.5 w-1.5 rounded-full ${
-                              department.is_active
-                                ? "bg-teal-600"
-                                : "bg-red-600"
-                            }`}
+                            className={`h-1.5 w-1.5 rounded-full ${department.is_active
+                              ? "bg-teal-600"
+                              : "bg-red-600"
+                              }`}
                           />
 
                           {department.is_active
@@ -697,28 +658,41 @@ export default function DepartmentManagementPage() {
                             <Pencil size={16} />
                           </button>
 
-                          {/* Deactivate */}
+                          {/* Delete */}
 
-                          <button
-                            onClick={() => handleDeactivate(department)}
-                            disabled={
-                              actionId === department.id ||
-                              !department.is_active
+                          <Deletemodal
+                            title="Delete Department?"
+                            description={
+                              <>
+                                Are you sure you want to delete{" "}
+                                <strong>{department.name}</strong>?
+                                This action cannot be undone.
+                              </>
                             }
-                            title="Deactivate department"
-                            className="flex h-9 w-9 items-center justify-center rounded-lg border border-red-100 text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
-                          >
+                            confirmText="Delete Department"
+                            cancelText="Cancel"
+                            status="danger"
+                            loading={actionId === department.id}
+                            disabled={!department.is_active}
+                            onConfirm={() => handleDelete(department)}
+                            trigger={
+                              <Button
+                                type="button"
+                                isDisabled={
+                                  actionId === department.id ||
+                                  !department.is_active
+                                }
+                                className="flex h-9 w-9 items-center justify-center rounded-lg border border-red-100 bg-white text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
+                              >
+                                {actionId === department.id ? (
+                                  <RefreshCw size={16} className="animate-spin" />
+                                ) : (
+                                  <Trash size={16} />
+                                )}
+                              </Button>
+                            }
+                          />
 
-                            {actionId === department.id ? (
-                              <RefreshCw
-                                size={16}
-                                className="animate-spin"
-                              />
-                            ) : (
-                              <Power size={16} />
-                            )}
-
-                          </button>
 
                         </div>
 
