@@ -6,7 +6,7 @@ import {
   getDepartmentById,
   updateDepartment,
   assignDepartmentManager,
-  deactivateDepartment,
+  deleteDepartment,
 } from "../models/admin.model.js";
 
 // Create Department
@@ -234,8 +234,8 @@ export const assignDepartmentManagerController = async (
   }
 };
 
-// Deactivate Department
-export const deactivateDepartmentController = async (
+// Delete Department
+export const deleteDepartmentController = async (
   req: Request,
   res: Response
 ) => {
@@ -249,7 +249,7 @@ export const deactivateDepartmentController = async (
       });
     }
 
-    const department = await deactivateDepartment(id);
+    const department = await deleteDepartment(id);
 
     if (!department) {
       return res.status(404).json({
@@ -260,15 +260,15 @@ export const deactivateDepartmentController = async (
 
     return res.status(200).json({
       success: true,
-      message: "Department deactivated successfully.",
+      message: "Department delete successfully.",
       data: department,
     });
   } catch (error) {
-    console.error("Deactivate Department Error:", error);
+    console.error("Delete Department Error:", error);
 
     return res.status(500).json({
       success: false,
-      message: "Failed to deactivate department.",
+      message: "Failed to delete department.",
     });
   }
 };

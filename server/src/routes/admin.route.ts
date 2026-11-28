@@ -11,7 +11,7 @@ import {
   getDepartmentDetailsController,
   updateDepartmentController,
   assignDepartmentManagerController,
-  deactivateDepartmentController,
+  deleteDepartmentController,
 } from "../controllers/admin.controller.js";
 
 const router = Router();
@@ -29,6 +29,6 @@ router.patch("/:id", updateDepartmentController);
 
 router.patch("/:id/manager", assignDepartmentManagerController);
 
-router.delete("/:id", deactivateDepartmentController);
+router.delete("/:id", deleteDepartmentController);
 
 export default router;

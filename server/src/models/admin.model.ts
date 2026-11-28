@@ -117,8 +117,8 @@ export const assignDepartmentManager = async (
     };
 };
 
-// Deactivate Department
-export const deactivateDepartment = async (id: string) => {
+// Delete Department
+export const deleteDepartment = async (id: string) => {
     const result = await pool.query(
         `UPDATE departments
      SET is_active = FALSE,
