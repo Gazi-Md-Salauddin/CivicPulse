@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useRef, useState } from "react";
@@ -12,7 +11,7 @@ import {
   Trash2,
   X,
   ShieldCheck,
-  LoaderCircle,
+  RefreshCw,
 } from "lucide-react";
 
 export interface IProfileUser {
@@ -115,8 +114,12 @@ export default function Profile({
         image: imageFile,
         removeImage,
       });
-    } catch {
-      setError("Unable to update profile. Please try again.");
+    } catch (error: unknown) {
+      setError(
+        error instanceof Error
+          ? error.message
+          : "Unable to update profile. Please try again.",
+      );
     } finally {
       setSaving(false);
     }
@@ -127,7 +130,7 @@ export default function Profile({
     : "CivicPulse Member";
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-6">
+    <div className="mx-auto container space-y-6">
       {/* Header */}
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-slate-900">
@@ -140,7 +143,7 @@ export default function Profile({
 
       {/* Profile Card */}
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <div className="h-32 bg-gradient-to-r from-[#134E4A] to-[#0F766E]" />
+        <div className="h-32 bg-linear-to-r from-[#134E4A] to-[#0F766E]" />
 
         <div className="px-5 pb-6 sm:px-8">
           <div className="-mt-14 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -350,7 +353,7 @@ export default function Profile({
           >
             {saving ? (
               <>
-                <LoaderCircle size={17} className="animate-spin" />
+                <RefreshCw size={17} className="animate-spin" />
                 Saving...
               </>
             ) : (

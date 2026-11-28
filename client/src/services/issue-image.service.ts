@@ -1,31 +1,34 @@
-import { apiUrl, parseApiResponse } from "./api";
+
+import { apiRequest, parseApiResponse } from "./api";
 
 export type UploadedIssueImage = {
-    image_url: string;
-    public_id: string;
+  image_url: string;
+  public_id: string;
 };
 
 export type UploadIssueImagesResponse = {
-    success: boolean;
-    message: string;
-    data: UploadedIssueImage[];
+  success: boolean;
+  message: string;
+  data: UploadedIssueImage[];
 };
 
 export const uploadIssueImages = async (
-    issueId: string,
-    images: File[]
+  issueId: string,
+  images: File[]
 ): Promise<UploadIssueImagesResponse> => {
-    const formData = new FormData();
+  const formData = new FormData();
 
-    images.forEach((image) => {
-        formData.append("images", image);
-    });
+  images.forEach((image) => {
+    formData.append("images", image);
+  });
 
-    const response = await fetch(apiUrl(`issues/${issueId}/images`), {
-        method: "POST",
-        credentials: "include",
-        body: formData,
-    });
+  const response = await apiRequest(
+    `issues/${issueId}/images`,
+    {
+      method: "POST",
+      body: formData,
+    }
+  );
 
-    return parseApiResponse<UploadIssueImagesResponse>(response);
+  return parseApiResponse<UploadIssueImagesResponse>(response);
 };

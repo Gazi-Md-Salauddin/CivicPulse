@@ -8,28 +8,25 @@ import {
   ShieldCheck,
   ArrowUp,
 } from "lucide-react";
-import {LogoFacebook, LogoGithub, LogoLinkedin} from '@gravity-ui/icons';
+import { LogoFacebook, LogoGithub, LogoLinkedin } from '@gravity-ui/icons';
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 
 const footerLinks = {
   platform: [
     { name: "Platform Overview", href: "/" },
-    { name: "Citizen Reporting", href: "/citizen-reporting" },
-    { name: "City Workflows", href: "/city-workflows" },
-    { name: "Live City Telemetry", href: "/live-city-telemetry" },
-    { name: "Live Incident Map", href: "/incident-map" },
+    { name: "Citizen Reporting", href: "/citizen-all-issue" },
+    { name: "City Workflows", href: "/city-workflow" },
+    { name: "Live Incident", href: "/live-incident" },
   ],
   resources: [
-    { name: "How It Works", href: "/how-it-works" },
+    { name: "How It Works", href: "/#HowItWorks" },
     { name: "Frequently Asked Questions", href: "/faq" },
-    { name: "Citizen Access", href: "/citizen-access" },
-    { name: "Report an Issue", href: "/citizen-reporting" },
-    { name: "Help & Support", href: "/support" },
+    { name: "Report an Issue", href: "/create-issue" },
   ],
   organization: [
     { name: "About CivicPulse", href: "/about" },
-    { name: "Security & Trust", href: "/security-trust" },
     { name: "Privacy Policy", href: "/privacy" },
     { name: "Terms of Service", href: "/terms" },
     { name: "Contact Us", href: "/contact" },
@@ -38,19 +35,19 @@ const footerLinks = {
 
 
 const socialLinks = [
-  { icon: LogoFacebook, href: "#", label: "Facebook" },
-  { icon: LogoLinkedin, href: "#", label: "LinkedIn" },
-  { icon: LogoGithub, href: "#", label: "GitHub" },
+  { icon: LogoFacebook, href: "https://www.facebook.com", label: "Facebook" },
+  { icon: LogoLinkedin, href: "https://www.linkedin.com", label: "LinkedIn" },
+  { icon: LogoGithub, href: "https://www.github.com", label: "GitHub" },
 ];
 
 
 export default function Footer() {
 
-    const [year, setYear] = useState(2026);
+  const [year, setYear] = useState(2026);
 
-useEffect(() => {
-  setYear(new Date().getFullYear());
-}, []);
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
 
   return (
     <footer className="border-t border-slate-200 bg-white">
@@ -64,13 +61,18 @@ useEffect(() => {
           <div className="max-w-sm">
 
             <Link href="/" className="inline-flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-teal-700 text-white">
-                <Landmark size={24} />
+              <div className="flex h-11 w-11 items-center justify-center rounded-lg">
+                <Image
+                  src="/logoImg.png"
+                  alt="Logo"
+                  width={50}
+                  height={50}
+                  className="text-teal-700" />
               </div>
 
               <div>
                 <h2 className="text-xl font-extrabold tracking-tight text-slate-900">
-                  CivicPulse
+                  Civic<span className="text-teal-700">Pulse</span>
                 </h2>
                 <p className="text-[9px] font-bold uppercase tracking-[2px] text-slate-500">
                   Municipal Core
@@ -93,6 +95,7 @@ useEffect(() => {
                   <Link
                     key={social.label}
                     href={social.href}
+                    target="_blank"
                     aria-label={social.label}
                     className="flex h-9 w-9 items-center justify-center rounded-md border border-slate-200 text-slate-500 transition-all duration-200 hover:border-teal-600 hover:bg-teal-700 hover:text-white"
                   >

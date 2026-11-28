@@ -1,8 +1,8 @@
-import { LoaderCircle } from "lucide-react";
+import { RefreshCw } from "lucide-react";
 import type { MapLoadingProps } from "./types";
 
 export default function MapLoading({
-  label = "Loading interactive map...",
+  label = "Loading map...",
   className = "",
 }: MapLoadingProps) {
   return (
@@ -11,7 +11,7 @@ export default function MapLoading({
       role="status"
       aria-live="polite"
     >
-      <LoaderCircle className="mr-2 size-5 animate-spin text-teal-700" />
+      <RefreshCw className="mr-2 size-5 animate-spin text-teal-700" />
       {label}
     </div>
   );

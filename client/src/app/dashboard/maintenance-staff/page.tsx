@@ -19,6 +19,7 @@ import {
   TrendingUp,
   Wrench,
   X,
+  RefreshCw,
 } from "lucide-react";
 import {
   getMaintenanceDashboard,
@@ -26,10 +27,16 @@ import {
   updateMaintenanceIssueStatus,
   type WorkflowIssue,
 } from "@/services/issue-workflow.service";
+import PriorityDropdown from "@/components/shared/Prioritiesdropdown";
+import TaskStatusDropdown, {
+  type TaskStatusFilter,
+} from "@/components/shared/TaskStatusDropdown";
 
 type TaskStatus = "Assigned" | "In Progress" | "Resolved" | "Closed";
 
 type Priority = "Critical" | "High" | "Medium" | "Low";
+
+type PriorityFilter = "All" | Priority;
 
 type Task = {
   id: string;
@@ -70,7 +77,7 @@ const mapTask = (issue: WorkflowIssue): Task => ({
   location: issue.location_address || "Location not provided",
   priority: issue.priority
     ? (issue.priority.charAt(0).toUpperCase() +
-        issue.priority.slice(1)) as Priority
+      issue.priority.slice(1)) as Priority
     : null,
   status:
     issue.status === "in_progress"
@@ -79,7 +86,7 @@ const mapTask = (issue: WorkflowIssue): Task => ({
         ? "Resolved"
         : issue.status === "closed"
           ? "Closed"
-        : "Assigned",
+          : "Assigned",
   assignedDate: formatDate(issue.assigned_at || issue.created_at),
   assignedAt: issue.assigned_at || issue.created_at,
 });
@@ -97,8 +104,8 @@ export default function MaintenanceStaffDashboard() {
   const [actionError, setActionError] = useState("");
   const [savingTaskId, setSavingTaskId] = useState("");
   const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState("All");
-  const [priorityFilter, setPriorityFilter] = useState("All");
+  const [status, setStatus] = useState<TaskStatusFilter>("All");
+  const [priority, setPriority] = useState<PriorityFilter>("All");
   const [mobileMenu, setMobileMenu] = useState(false);
 
   const fetchDashboard = useCallback(async () => {
@@ -135,14 +142,14 @@ export default function MaintenanceStaffDashboard() {
         task.location.toLowerCase().includes(search.toLowerCase());
 
       const matchesStatus =
-        statusFilter === "All" || task.status === statusFilter;
+        status === "All" || task.status === status;
 
       const matchesPriority =
-        priorityFilter === "All" || task.priority === priorityFilter;
+        priority === "All" || task.priority === priority;
 
       return matchesSearch && matchesStatus && matchesPriority;
     });
-  }, [tasks, search, statusFilter, priorityFilter]);
+  }, [tasks, search, status, priority]);
 
   const recentTasks = useMemo(
     () =>
@@ -215,7 +222,7 @@ export default function MaintenanceStaffDashboard() {
     <div className="min-h-screen bg-[#F5FAF9]">
 
       <div className="relative flex">
-        
+
 
         {mobileMenu && (
           <button
@@ -352,15 +359,14 @@ export default function MaintenanceStaffDashboard() {
                         >
                           <div className="flex items-center gap-2">
                             <span
-                              className={`h-2.5 w-2.5 rounded-full ${
-                                priority === "Critical"
-                                  ? "bg-red-500"
-                                  : priority === "High"
-                                    ? "bg-orange-500"
-                                    : priority === "Medium"
-                                      ? "bg-amber-500"
-                                      : "bg-gray-400"
-                              }`}
+                              className={`h-2.5 w-2.5 rounded-full ${priority === "Critical"
+                                ? "bg-red-500"
+                                : priority === "High"
+                                  ? "bg-orange-500"
+                                  : priority === "Medium"
+                                    ? "bg-amber-500"
+                                    : "bg-gray-400"
+                                }`}
                             />
                             <span className="text-xs font-medium text-gray-500">
                               {priority}
@@ -391,10 +397,10 @@ export default function MaintenanceStaffDashboard() {
                   {tasks.length === 0
                     ? 0
                     : Math.round(
-                        (tasks.filter((t) => t.status === "Resolved").length /
-                          tasks.length) *
-                          100
-                      )}
+                      (tasks.filter((t) => t.status === "Resolved").length /
+                        tasks.length) *
+                      100
+                    )}
                   %
                 </p>
 
@@ -406,13 +412,12 @@ export default function MaintenanceStaffDashboard() {
                   <div
                     className="h-full rounded-full bg-[#14B8A6]"
                     style={{
-                      width: `${
-                        tasks.length === 0
-                          ? 0
-                          : (tasks.filter((t) => t.status === "Resolved").length /
-                              tasks.length) *
-                            100
-                      }%`,
+                      width: `${tasks.length === 0
+                        ? 0
+                        : (tasks.filter((t) => t.status === "Resolved").length /
+                          tasks.length) *
+                        100
+                        }%`,
                     }}
                   />
                 </div>
@@ -442,8 +447,8 @@ export default function MaintenanceStaffDashboard() {
               </div>
 
               {/* Filters */}
-              <div className="flex flex-col gap-3 border-b border-gray-100 p-5 lg:flex-row lg:items-center">
-                <div className="relative flex-1">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 border-b border-gray-100 p-5 lg:flex-row lg:items-center">
+                <div className="relative flex">
                   <Search
                     size={18}
                     className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"
@@ -456,36 +461,21 @@ export default function MaintenanceStaffDashboard() {
                   />
                 </div>
 
-                <div className="flex flex-wrap gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 flex-wrap gap-2">
                   <div className="relative">
                     <Filter
                       size={15}
                       className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
                     />
-                    <select
-                      value={statusFilter}
-                      onChange={(e) => setStatusFilter(e.target.value)}
-                      className="h-11 appearance-none rounded-lg border border-gray-200 bg-white py-2 pl-9 pr-8 text-sm text-gray-600 outline-none focus:border-[#0F766E]"
-                    >
-                      <option value="All">All Status</option>
-                      <option value="Assigned">Assigned</option>
-                      <option value="In Progress">In Progress</option>
-                      <option value="Resolved">Resolved</option>
-                      <option value="Closed">Closed</option>
-                    </select>
+                    <TaskStatusDropdown
+                      value={status}
+                      onChange={setStatus}
+                    />
                   </div>
 
-                  <select
-                    value={priorityFilter}
-                    onChange={(e) => setPriorityFilter(e.target.value)}
-                    className="h-11 rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-600 outline-none focus:border-[#0F766E]"
-                  >
-                    <option value="All">All Priority</option>
-                    <option value="Critical">Critical</option>
-                    <option value="High">High</option>
-                    <option value="Medium">Medium</option>
-                    <option value="Low">Low</option>
-                  </select>
+                  <PriorityDropdown
+                    value={priority}
+                    onChange={setPriority} />
                 </div>
               </div>
 
@@ -584,7 +574,12 @@ export default function MaintenanceStaffDashboard() {
 
                     {loading && (
                       <tr>
+                        
                         <td colSpan={5} className="px-5 py-12 text-center text-sm text-gray-500">
+                          <RefreshCw
+                          size={32}
+                          className="mx-auto animate-spin text-[#0F766E]"
+                        />
                           Loading assigned tasks...
                         </td>
                       </tr>
@@ -673,6 +668,10 @@ export default function MaintenanceStaffDashboard() {
 
                 {loading ? (
                   <div className="py-10 text-center text-sm text-gray-500">
+                    <RefreshCw
+                          size={32}
+                          className="mx-auto animate-spin text-[#0F766E]"
+                        />
                     Loading assigned tasks...
                   </div>
                 ) : filteredTasks.length === 0 && (

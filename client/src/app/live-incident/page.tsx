@@ -214,7 +214,7 @@ export default function IncidentMapPage() {
             latitude: Number(issue.latitude),
             longitude: Number(issue.longitude),
           },
-          href: `/issues/${issue.id}`,
+          href: `/citizen-all-issue/${issue.id}`,
         })),
     [issues]
   );
@@ -433,7 +433,7 @@ export default function IncidentMapPage() {
 
           {loading ? (
             <div className="flex min-h-[440px] items-center justify-center gap-3 text-sm text-slate-500">
-              <LoaderCircle className="animate-spin text-teal-700" />
+              <RefreshCw className="animate-spin text-teal-700" />
               Loading incidents...
             </div>
           ) : !error && view === "map" ? (
@@ -512,7 +512,7 @@ export default function IncidentMapPage() {
                     </div>
 
                     <Link
-                      href={`/issues/${issue.id}`}
+                      href={`/citizen-all-issue/${issue.id}`}
                       className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-teal-50 px-4 py-2.5 text-sm font-semibold text-teal-700 hover:bg-teal-100"
                     >
                       View details

@@ -1,15 +1,14 @@
-
-import Link from "next/link";
+"use client"
 import {
   Users,
   Building2,
   Landmark,
-  ArrowUpRight,
   CheckCircle2,
   FileText,
   BarChart3,
   ShieldCheck,
 } from "lucide-react";
+import { motion } from "motion/react";
 
 const stakeholders = [
   {
@@ -26,7 +25,6 @@ const stakeholders = [
       "Track report status in real time",
       "Stay informed about city updates",
     ],
-    href: "/citizen-reporting",
     action: "Explore Citizen Access",
     visual: {
       label: "Citizen Report",
@@ -48,7 +46,6 @@ const stakeholders = [
       "Assign tasks to departments",
       "Monitor resolution performance",
     ],
-    href: "/city-workflows",
     action: "Explore City Workflows",
     visual: {
       label: "Department Workflow",
@@ -70,7 +67,6 @@ const stakeholders = [
       "Monitor infrastructure indicators",
       "Make informed operational decisions",
     ],
-    href: "/live-city-telemetry",
     action: "Explore City Intelligence",
     visual: {
       label: "City Intelligence",
@@ -83,7 +79,10 @@ const stakeholders = [
 export default function StakeholderSection() {
   return (
     <section className="bg-white px-4 py-20 sm:px-6 lg:py-24">
-      <div className="container mx-auto">
+      <motion.div initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.3 }} className="container mx-auto">
 
         {/* Section Heading */}
         <div className="mx-auto mb-14 max-w-3xl text-center">
@@ -149,7 +148,7 @@ export default function StakeholderSection() {
                     {item.title}
                   </h3>
 
-                  <p className="mt-3 min-h-[84px] text-sm leading-7 text-slate-500">
+                  <p className="mt-3 min-h-21 text-sm leading-7 text-slate-500">
                     {item.description}
                   </p>
                 </div>
@@ -209,20 +208,6 @@ export default function StakeholderSection() {
                   ))}
                 </div>
 
-                {/* Action */}
-                <div className="mt-auto border-t border-slate-100 pt-5">
-                  <Link
-                    href={item.href}
-                    className="group/link inline-flex items-center gap-2 text-sm font-bold text-teal-700 transition-colors hover:text-teal-900"
-                  >
-                    {item.action}
-                    <ArrowUpRight
-                      size={17}
-                      className="transition-transform group-hover/link:translate-x-1 group-hover/link:-translate-y-1"
-                    />
-                  </Link>
-                </div>
-
               </div>
             );
           })}
@@ -247,7 +232,7 @@ export default function StakeholderSection() {
 
         </div>
 
-      </div>
+      </motion.div>
     </section>
   );
 }

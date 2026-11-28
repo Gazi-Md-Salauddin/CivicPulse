@@ -1,4 +1,4 @@
-
+"use client"
 import {
   FileCheck2,
   Users,
@@ -6,6 +6,7 @@ import {
   ShieldCheck,
   TrendingUp,
 } from "lucide-react";
+import { motion } from "motion/react";
 
 const statistics = [
   {
@@ -49,10 +50,13 @@ const statistics = [
 export default function StatSection() {
   return (
     <section className="bg-[#F5F8FF] px-4 pb-16 sm:px-6">
-      <div className="container mx-auto">
+      <motion.div initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.3 }} className="container mx-auto">
 
         {/* Statistics Grid */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div  className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
 
           {statistics.map((stat) => {
             const Icon = stat.icon;
@@ -115,7 +119,7 @@ export default function StatSection() {
           Powered by CivicPulse Intelligence
         </div>
 
-      </div>
+      </motion.div>
     </section>
   );
 }

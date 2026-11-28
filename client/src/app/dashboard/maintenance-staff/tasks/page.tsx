@@ -46,7 +46,7 @@ const mapTask = (issue: WorkflowIssue): Task => ({
           : "Assigned",
   priority: issue.priority
     ? (issue.priority.charAt(0).toUpperCase() +
-        issue.priority.slice(1)) as Priority
+      issue.priority.slice(1)) as Priority
     : null,
   assignedAt: issue.assigned_at || issue.created_at,
 });

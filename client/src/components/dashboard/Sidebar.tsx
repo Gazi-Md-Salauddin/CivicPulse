@@ -14,10 +14,12 @@ import {
 import { Drawer } from "@heroui/react";
 
 import {
+  BarChart3,
   Building2,
   ChevronRight,
   ClipboardList,
   HardHat,
+  History,
 } from "lucide-react";
 
 
@@ -135,6 +137,11 @@ const sidebarConfig: Record<UserRole, RoleConfig> = {
             href: "/dashboard/admin/issues",
             icon: Envelope,
           },
+          {
+            label: "Analytics",
+            href: "/dashboard/admin/analytics",
+            icon: BarChart3,
+          },
         ],
       },
       {
@@ -218,6 +225,11 @@ const sidebarConfig: Record<UserRole, RoleConfig> = {
             href: "/dashboard/maintenance-staff/tasks",
             icon: ClipboardList,
           },
+          {
+            label: "Work History",
+            href: "/dashboard/maintenance-staff/work-history",
+            icon: History,
+          }
         ],
       },
       {
@@ -294,11 +306,10 @@ function NavigationItems({
                   key={item.href}
                   href={item.href}
                   onClick={onNavigate}
-                  className={`flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-colors ${
-                    isActive
-                      ? "bg-[#14B8A6] text-white shadow-sm"
-                      : "text-teal-100 hover:bg-white/10 hover:text-white"
-                  }`}
+                  className={`flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-colors ${isActive
+                    ? "bg-[#14B8A6] text-white shadow-sm"
+                    : "text-teal-100 hover:bg-white/10 hover:text-white"
+                    }`}
                 >
                   <Icon className="size-5 shrink-0" />
 

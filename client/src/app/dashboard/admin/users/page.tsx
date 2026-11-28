@@ -501,9 +501,8 @@ export default function AdminUsersPage() {
 
                 {loading ? (
                   <tr>
-                    <td colSpan={6} className="px-5 py-16 text-center text-slate-500">
-                      <RefreshCw className="mx-auto mb-3 animate-spin" />
-                      Loading users...
+                    <td colSpan={6} className="px-5 py-16 text-center">
+                      <RefreshCw className="mx-auto mb-3 animate-spin text-[#0F766E]" />
                     </td>
                   </tr>
                 ) : users.length === 0 ? (

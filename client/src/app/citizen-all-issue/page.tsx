@@ -17,6 +17,12 @@ import {
 
 import { getAllPublicIssues } from "@/services/issue.service";
 import type { IIssue } from "@/types/issue.types";
+import TaskStatusDropdown, {
+    type TaskStatusFilter,
+} from "@/components/shared/TaskStatusDropdown";
+import CategoryDropdown from "@/components/shared/Categorydropdown";
+import PriorityDropdown, { PriorityFilter } from "@/components/shared/Prioritiesdropdown";
+import SortDropdown, { type Sort } from "@/components/shared/sortdropdown";
 
 // Types
 type IssueStatus =
@@ -92,14 +98,16 @@ const mapIssue = (issue: IIssue): Issue => ({
 
 // Filter Options
 const categories = [
-    "All Categories",
+    "All",
     "Road Damage",
     "Streetlight",
     "Drainage",
     "Footpath",
     "Waste Management",
     "Public Infrastructure",
-];
+] as const;
+
+type CategoryFilter = (typeof categories)[number];
 
 const statuses = [
     "All Status",
@@ -137,10 +145,10 @@ export default function AllIssuesPage() {
 
     // Filter States
     const [search, setSearch] = useState("");
-    const [category, setCategory] = useState("All Categories");
-    const [status, setStatus] = useState("All Status");
-    const [priority, setPriority] = useState("All Priorities");
-    const [sort, setSort] = useState("Latest");
+    const [category, setCategory] = useState<CategoryFilter>("All");
+    const [status, setStatus] = useState<TaskStatusFilter>("All");
+    const [priority, setPriority] = useState<PriorityFilter>("All");
+    const [sort, setSort] = useState<Sort>("Latest");
     const [page, setPage] = useState(1);
 
     const pageSize = 6;
@@ -192,21 +200,21 @@ export default function AllIssuesPage() {
         }
 
         // Category Filter
-        if (category !== "All Categories") {
+        if (category !== "All") {
             result = result.filter(
                 (issue) => issue.category === category
             );
         }
 
         // Status Filter
-        if (status !== "All Status") {
+        if (status !== "All") {
             result = result.filter(
                 (issue) => issue.status === status
             );
         }
 
         // Priority Filter
-        if (priority !== "All Priorities") {
+        if (priority !== "All") {
             result = result.filter(
                 (issue) => issue.priority === priority
             );
@@ -239,9 +247,9 @@ export default function AllIssuesPage() {
     // Reset Filters
     const resetFilters = () => {
         setSearch("");
-        setCategory("All Categories");
-        setStatus("All Status");
-        setPriority("All Priorities");
+        setCategory("All");
+        setStatus("All");
+        setPriority("All");
         setSort("Latest");
         setPage(1);
     };
@@ -305,54 +313,20 @@ export default function AllIssuesPage() {
                         </div>
 
                         {/* Category */}
-                        <select
+                        <CategoryDropdown
                             value={category}
-                            onChange={(e) => {
-                                setCategory(e.target.value);
-                                setPage(1);
-                            }}
-                            className="h-11 rounded-lg border border-gray-200 bg-gray-50 px-3 text-sm outline-none focus:border-[#0F766E]"
-                        >
-                            {categories.map((item) => (
-                                <option key={item} value={item}>
-                                    {item}
-                                </option>
-                            ))}
-                        </select>
+                            onChange={setCategory} />
 
                         {/* Status */}
-                        <select
+                        <TaskStatusDropdown
                             value={status}
-                            onChange={(e) => {
-                                setStatus(e.target.value);
-                                setPage(1);
-                            }}
-                            className="h-11 rounded-lg border border-gray-200 bg-gray-50 px-3 text-sm outline-none focus:border-[#0F766E]"
-                        >
-                            {statuses.map((item) => (
-                                <option key={item} value={item}>
-                                    {item}
-                                </option>
-                            ))}
-                        </select>
+                            onChange={setStatus}
+                        />
 
                         {/* Priority */}
-                        <select
-                            value={priority}
-                            onChange={(e) => {
-                                setPriority(e.target.value);
-                                setPage(1);
-                            }}
-                            className="h-11 rounded-lg border border-gray-200 bg-gray-50 px-3 text-sm outline-none focus:border-[#0F766E]"
-                        >
-                            <option value="All Priorities">
-                                All Priorities
-                            </option>
-                            <option value="Low">Low</option>
-                            <option value="Medium">Medium</option>
-                            <option value="High">High</option>
-                            <option value="Critical">Critical</option>
-                        </select>
+                        <PriorityDropdown
+                        value={priority}
+                        onChange={setPriority}/>
                     </div>
 
                     {/* Reset and Sort */}
@@ -365,19 +339,11 @@ export default function AllIssuesPage() {
                         </button>
 
                         <div className="flex items-center gap-2 text-sm text-gray-500">
-                            <span>Sort by:</span>
+                            <p className="flex items-center">Sort by:</p>
 
-                            <select
-                                value={sort}
-                                onChange={(e) => {
-                                    setSort(e.target.value);
-                                    setPage(1);
-                                }}
-                                className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-700 outline-none focus:border-[#0F766E]"
-                            >
-                                <option value="Latest">Latest</option>
-                                <option value="Oldest">Oldest</option>
-                            </select>
+                            <SortDropdown
+                            value={sort}
+                            onChange={setSort}/>
                         </div>
                     </div>
                 </div>
@@ -573,8 +539,8 @@ export default function AllIssuesPage() {
                                     key={number}
                                     onClick={() => setPage(number)}
                                     className={`h-9 min-w-9 rounded-lg px-3 text-sm font-semibold ${page === number
-                                            ? "bg-[#0F766E] text-white"
-                                            : "border border-gray-200 text-gray-600 hover:bg-gray-50"
+                                        ? "bg-[#0F766E] text-white"
+                                        : "border border-gray-200 text-gray-600 hover:bg-gray-50"
                                         }`}
                                 >
                                     {number}

@@ -376,7 +376,7 @@ export default function DepartmentManagementPage() {
           {/* Table */}
           {loading ? (
             <div className="flex min-h-64 items-center justify-center">
-              <Loader2 className="animate-spin text-teal-700" size={30} />
+              <RefreshCw className="animate-spin text-teal-700" size={30} />
             </div>
           ) : filteredDepartments.length === 0 ? (
             <div className="flex min-h-64 flex-col items-center justify-center text-center">

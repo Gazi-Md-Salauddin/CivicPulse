@@ -13,6 +13,8 @@ import {
 import { useSession } from "@/lib/auth-client";
 import { usePathname } from "next/navigation";
 import ProfieDropdown from "./ProfileDropdown";
+import Image from "next/image";
+import ThemeToggle from "../shared/ThemeToggle";
 
 const navLinks = [
   { name: "Platform Overview", href: "/", short: "Platform Overview" },
@@ -55,13 +57,18 @@ export default function Navbar() {
           onClick={handleNavigation}
           className="flex shrink-0 items-center gap-2.5"
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-700 text-white">
-            <Landmark size={23} strokeWidth={2.2} />
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg">
+            <Image
+              src="/logoImg.png"
+              alt="Logo"
+              width={50}
+              height={50}
+              className="text-teal-700" />
           </div>
 
           <div className="leading-tight">
-            <h1 className="text-[17px] font-extrabold tracking-tight text-slate-800">
-              CivicPulse
+            <h1 className="text-xl font-extrabold tracking-tight text-slate-800">
+              Civic<span className="text-teal-700">Pulse</span>
             </h1>
 
             <p className="text-[9px] font-bold uppercase tracking-[1.5px] text-slate-500">

@@ -1,4 +1,4 @@
-import { apiUrl, parseApiResponse } from "./api";
+import { apiRequest, parseApiResponse } from "./api";
 import type {
   IProfileUpdateData,
   IProfileUser,
@@ -14,6 +14,7 @@ export const updateMaintenanceProfile = async (
   profile: IProfileUpdateData
 ): Promise<ProfileUpdateResponse> => {
   const formData = new FormData();
+
   formData.append("name", profile.name);
   formData.append("address", profile.address);
   formData.append("removeImage", String(profile.removeImage));
@@ -22,9 +23,8 @@ export const updateMaintenanceProfile = async (
     formData.append("image", profile.image);
   }
 
-  const response = await fetch(apiUrl("maintenance/profile"), {
+  const response = await apiRequest("maintenance/profile", {
     method: "PATCH",
-    credentials: "include",
     body: formData,
   });
 

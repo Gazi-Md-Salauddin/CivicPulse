@@ -1,4 +1,4 @@
-
+"use client"
 import Link from "next/link";
 import {
   ShieldCheck,
@@ -10,7 +10,9 @@ import {
   FileCheck2,
   Radio,
   ArrowUpRight,
+  SquarePlus,
 } from "lucide-react";
+import { motion } from "motion/react";
 
 const trustItems = [
   {
@@ -34,7 +36,10 @@ export default function Banner() {
       {/* Background Decoration */}
       <div className="pointer-events-none absolute left-1/2 top-0 -z-0 h-[400px] w-[700px] -translate-x-1/2 rounded-full bg-teal-100/40 blur-[120px]" />
 
-      <div className="relative container mx-auto">
+      <motion.div initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.3 }} className="relative container mx-auto">
 
         {/* Hero Content */}
         <div className="mx-auto max-w-4xl text-center">
@@ -73,7 +78,7 @@ export default function Banner() {
               href="/create-issue"
               className="group inline-flex w-full items-center justify-center gap-2 rounded-md bg-teal-700 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-teal-900/10 transition-all duration-300 hover:-translate-y-1 hover:bg-teal-800 sm:w-auto"
             >
-              <MapPin size={17} />
+              <SquarePlus size={17} />
               Report a Civic Issue
               <ArrowRight
                 size={16}
@@ -241,7 +246,7 @@ export default function Banner() {
           </p>
 
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

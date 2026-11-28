@@ -288,7 +288,7 @@ export default function IssueDetailsPage() {
                     </p>
 
                     <Link
-                        href="/issues"
+                        href="/citizen-all-issue"
                         className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#0F766E] px-5 py-3 text-sm font-semibold text-white"
                     >
                         <ArrowLeft size={16} />
@@ -473,7 +473,7 @@ export default function IssueDetailsPage() {
 
                                     {issue.latitude !== null &&
                                         issue.longitude !== null && (
-                                            <a
+                                            <Link
                                                 href={`https://www.google.com/maps?q=${issue.latitude},${issue.longitude}`}
                                                 target="_blank"
                                                 rel="noreferrer"
@@ -481,7 +481,7 @@ export default function IssueDetailsPage() {
                                             >
                                                 Open in Google Maps
                                                 <ExternalLink size={15} />
-                                            </a>
+                                            </Link>
                                         )}
                                 </div>
                             </div>
@@ -724,7 +724,7 @@ function InfoItem({
             <div className="min-w-0">
                 <p className="text-xs text-gray-400">{label}</p>
 
-                <p className="mt-1 break-words text-sm font-medium text-gray-800">
+                <p className="mt-1 wrap-break-words text-sm font-medium text-gray-800">
                     {value}
                 </p>
             </div>

@@ -54,11 +54,11 @@ export default function ContactPage() {
   return (
     <main className="min-h-screen bg-slate-50">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-[#071F3D] px-4 py-20 text-white sm:py-24">
+      <section className="relative overflow-hidden bg-teal-800 px-4 py-20 text-white sm:py-24">
         <div className="absolute -right-20 -top-32 h-96 w-96 rounded-full bg-teal-500/10 blur-3xl" />
         <div className="absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-blue-500/10 blur-3xl" />
 
-        <div className="relative mx-auto max-w-7xl text-center">
+        <div className="relative mx-auto container text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-teal-400/30 bg-teal-400/10 px-4 py-2 text-sm font-medium text-teal-300">
             <MessageSquare size={16} />
             We're Here to Help
@@ -108,7 +108,7 @@ export default function ContactPage() {
       </section>
 
       {/* Contact Form */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <section className="mx-auto container px-4 py-20 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
           {/* Left Content */}
           <div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AlertCircle, CheckCircle2, LoaderCircle } from "lucide-react";
+import { AlertCircle, CheckCircle2, RefreshCcw } from "lucide-react";
 import Profile, {
   type IProfileUser,
   type IProfileUpdateData,
@@ -39,7 +39,7 @@ export default function MaintenanceStaffProfilePage() {
   if (isPending) {
     return (
       <div className="flex min-h-[65vh] items-center justify-center gap-3 text-sm text-gray-500">
-        <LoaderCircle size={20} className="animate-spin text-[#0F766E]" />
+        <RefreshCcw size={20} className="animate-spin text-[#0F766E]" />
         Loading your profile...
       </div>
     );
@@ -59,7 +59,7 @@ export default function MaintenanceStaffProfilePage() {
       {success && (
         <div
           role="status"
-          className="mx-auto mb-6 flex max-w-5xl items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-700"
+          className="mx-auto mb-6 flex container items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-700"
         >
           <CheckCircle2 size={18} />
           {success}
