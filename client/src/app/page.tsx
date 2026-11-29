@@ -6,7 +6,7 @@ import StatSection from "@/components/homepage/StatSection";
 
 export default function Home() {
   return (
-    <div className="dark:bg-[#0F172A]">
+    <div>
       <Banner/>
       <StatSection/>
       <StakeholderSection/>

@@ -89,7 +89,7 @@ export default function HowItWorks() {
         <div className="relative">
 
           {/* Desktop Connecting Line */}
-          <div className="absolute left-[12.5%] right-[12.5%] top-9 hidden h-px bg-teal-200 lg:block" />
+          <div className="absolute left-[12.5%] right-[12.5%] top-9 h-px bg-teal-200 lg:block" />
 
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
 
@@ -147,7 +147,7 @@ export default function HowItWorks() {
 
                   {/* Mobile/Tablet Arrow */}
                   {index !== 3 && (
-                    <div className="absolute -bottom-8 left-1/2 hidden -translate-x-1/2 text-teal-400 sm:block lg:hidden">
+                    <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-teal-400 sm:block lg:hidden">
                       <ArrowRight size={19} className="rotate-90" />
                     </div>
                   )}
