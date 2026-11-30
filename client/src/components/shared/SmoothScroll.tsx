@@ -14,13 +14,10 @@ export default function SmoothScroll({
     <ReactLenis
       root
       options={{
-        lerp: 0.1,
+         lerp: 0.1,
         smoothWheel: true,
-        syncTouch: true,
-        syncTouchLerp: 0.075,
-        touchInertiaExponent: 1.7,
+        syncTouch: false,
         wheelMultiplier: 1,
-        touchMultiplier: 1,
         infinite: false,
       }}
     >
