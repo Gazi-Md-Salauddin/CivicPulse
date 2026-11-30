@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -13,6 +12,7 @@ import {
   MapPin,
   Landmark,
 } from "lucide-react";
+import { FcGoogle } from "react-icons/fc";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
@@ -92,6 +92,22 @@ export default function LoginPage() {
     } catch {
       setError("Something went wrong. Please try again.");
     } finally {
+      setLoading(false);
+    }
+  };
+
+
+  const handleGoogleLogin = async () => {
+    setError("");
+    setLoading(true);
+
+    try {
+      await authClient.signIn.social({
+        provider: "google",
+        callbackURL: "/",
+      });
+    } catch {
+      setError("Google sign in failed. Please try again.");
       setLoading(false);
     }
   };
@@ -267,7 +283,7 @@ export default function LoginPage() {
                     </label>
 
                     <Link
-                      href="/forgot-password"
+                      href="/forget-password"
                       className="text-sm font-semibold text-[#0F766E] hover:underline"
                     >
                       Forgot password?
@@ -321,6 +337,30 @@ export default function LoginPage() {
                   {!loading && <ArrowRight size={17} />}
                 </button>
               </form>
+
+              {/* Divider */}
+              <div className="relative my-6">
+                <div className="absolute inset-0 flex items-center">
+                  <div className="w-full border-t border-slate-200" />
+                </div>
+
+                <div className="relative flex justify-center text-xs">
+                  <span className="bg-white px-4 text-slate-400">
+                    OR CONTINUE WITH
+                  </span>
+                </div>
+              </div>
+
+              {/* Google Sign In */}
+              <button
+                type="button"
+                onClick={handleGoogleLogin}
+                disabled={loading}
+                className="flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-700 transition hover:border-teal-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                <FcGoogle />
+                Continue with Google
+              </button>
 
               {/* Demo Accounts */}
               <div className="mt-7">

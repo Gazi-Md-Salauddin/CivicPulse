@@ -68,7 +68,7 @@ export default function Navbar() {
     >
       <nav className={`container mx-auto flex min-h-[76px] items-center justify-between gap-4 transition-all duration-500 ${scrolled
         ? "max-w-6xl rounded-2xl border border-white/40 bg-white/30 px-5 shadow-xl shadow-slate-900/10 backdrop-blur-2xl dark:border-white/10 dark:bg-slate-950/75"
-        : "w-full border-b border-slate-200/50 bg-white/85 px-4 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/80 lg:px-6"
+        : "w-full border-b border-slate-200/50 bg-white/85 px-2 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/80 lg:px-6"
         }`}>
 
         {/* Logo */}
@@ -151,7 +151,7 @@ export default function Navbar() {
 
                 <Link
                   href="/auth/register"
-                  className="group flex items-center gap-2 rounded-xl bg-gradient-to-r from-teal-800 to-teal-600 px-4 py-2.5 text-[13px] font-bold text-white shadow-lg shadow-teal-700/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-teal-700/30"
+                  className="group flex items-center gap-2 rounded-xl bg-linear-to-r from-teal-800 to-teal-600 px-4 py-2.5 text-[13px] font-bold text-white shadow-lg shadow-teal-700/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-teal-700/30"
                 >
                   Get Started
                   <ArrowRight
@@ -189,7 +189,7 @@ export default function Navbar() {
       >
         <nav
           aria-label="Mobile navigation"
-          className="mx-auto max-w-lg overflow-hidden rounded-2xl border border-white/50 bg-white/30 p-3 shadow-2xl shadow-slate-900/10 backdrop-blur-2xl dark:border-white/10 dark:bg-slate-950/80"
+          className="mx-auto container overflow-hidden rounded-2xl border border-white/50 bg-white/30 p-3 shadow-2xl shadow-slate-900/10 backdrop-blur-2xl dark:border-white/10 dark:bg-slate-950/80"
         >
           {/* Navigation Links */}
           <div className="space-y-1">
