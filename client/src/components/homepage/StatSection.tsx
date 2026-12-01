@@ -49,7 +49,7 @@ const statistics = [
 
 export default function StatSection() {
   return (
-    <section className="bg-[#F5F8FF] px-4 pb-16 sm:px-6">
+    <section className="bg-[#FFFFFF] px-4 pb-16 sm:px-6">
       <motion.div initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}

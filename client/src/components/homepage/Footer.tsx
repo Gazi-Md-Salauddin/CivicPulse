@@ -21,14 +21,14 @@ const footerLinks = {
     { name: "Live Incident", href: "/live-incident" },
   ],
   resources: [
-    { name: "How It Works", href: "/#HowItWorks" },
+    { name: "How It Works", href: "#HowItWorks" },
     { name: "Frequently Asked Questions", href: "/faq" },
     { name: "Report an Issue", href: "/create-issue" },
   ],
   organization: [
     { name: "About CivicPulse", href: "/about" },
-    { name: "Privacy Policy", href: "/privacy" },
-    { name: "Terms of Service", href: "/terms" },
+    { name: "Privacy Policy", href: "#" },
+    { name: "Terms of Service", href: "#" },
     { name: "Contact Us", href: "/contact" },
   ],
 };
@@ -50,7 +50,7 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer className="border-t border-slate-200 bg-white">
+    <footer className="border-t border-slate-200 bg-[#E8F5F1]">
 
       {/* Main Footer */}
       <div className="container mx-auto px-4 pb-10 pt-14 sm:px-6 lg:pt-16">
@@ -227,21 +227,21 @@ export default function Footer() {
 
           <div className="flex flex-wrap items-center justify-center gap-5">
             <Link
-              href="/privacy"
+              href="#"
               className="text-xs text-slate-500 hover:text-teal-700"
             >
               Privacy
             </Link>
 
             <Link
-              href="/terms"
+              href="#"
               className="text-xs text-slate-500 hover:text-teal-700"
             >
               Terms
             </Link>
 
             <Link
-              href="/security-trust"
+              href="#"
               className="text-xs text-slate-500 hover:text-teal-700"
             >
               Security

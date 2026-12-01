@@ -78,7 +78,7 @@ const stakeholders = [
 
 export default function StakeholderSection() {
   return (
-    <section className="bg-white px-4 py-20 sm:px-6 lg:py-24">
+    <section className="bg-[#F3FAF8] px-4 py-20 sm:px-6 lg:py-24">
       <motion.div initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -215,8 +215,8 @@ export default function StakeholderSection() {
         </div>
 
         {/* Bottom Statement */}
-        <div className="mt-12 flex flex-col items-center justify-center gap-3 rounded-xl border border-teal-100 bg-teal-50/50 px-6 py-7 text-center sm:flex-row sm:text-left">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-teal-100 text-teal-700">
+        <div className="mt-12 flex flex-col items-center justify-center gap-3 rounded-xl border border-teal-200 bg-[#F8FAFC] px-6 py-7 text-center sm:flex-row sm:text-left">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F8FAFC] text-teal-700">
             <Users size={22} />
           </div>
 

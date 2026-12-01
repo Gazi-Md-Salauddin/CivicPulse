@@ -31,15 +31,31 @@ const trustItems = [
 
 export default function Banner() {
   return (
-    <section className="relative overflow-hidden bg-[#F5F8FF] px-4 pb-16 pt-16 sm:px-6 sm:pt-20 lg:pb-20 lg:pt-24">
+    <section className="relative overflow-hidden bg-[#F3FAF8] px-4 pb-16 pt-16 sm:px-6 sm:pt-20 lg:pb-20 lg:pt-24">
+
+      {/* Grid Background */}
+      <div
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{
+          backgroundImage: `
+      linear-gradient(to right, rgba(15,118,110,0.09) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15,118,110,0.055) 1px, transparent 1px)
+    `,
+          backgroundSize: "56px 56px",
+          maskImage:
+            "linear-gradient(to bottom, black 0%, black 75%, transparent 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, black 0%, black 75%, transparent 100%)",
+        }}
+      />
 
       {/* Background Decoration */}
       <div className="pointer-events-none absolute left-1/2 top-0 -z-0 h-[400px] w-[700px] -translate-x-1/2 rounded-full bg-teal-100/40 blur-[120px]" />
 
       <motion.div initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true, amount: 0.3 }} className="relative container mx-auto">
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        viewport={{ once: true, amount: 0.3 }} className="relative container mx-auto">
 
         {/* Hero Content */}
         <div className="mx-auto max-w-4xl text-center">
@@ -115,7 +131,7 @@ export default function Banner() {
         </div>
 
         {/* Verification Comparison Card */}
-        <div className="mx-auto mt-14 max-w-5xl">
+        <div className="mx-auto mt-14 container">
 
           <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_12px_45px_rgba(15,23,42,0.08)]">
 

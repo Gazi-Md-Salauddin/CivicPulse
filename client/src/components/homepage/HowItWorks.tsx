@@ -57,7 +57,7 @@ const steps = [
 
 export default function HowItWorks() {
   return (
-    <section className="bg-[#F5F8FF] px-4 py-20 sm:px-6 lg:py-24">
+    <section className="bg-[#F8FAFC] px-4 py-20 sm:px-6 lg:py-24">
       <motion.div initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
