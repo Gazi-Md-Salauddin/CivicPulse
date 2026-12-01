@@ -9,6 +9,7 @@ import {
   getIssueWorkNotesController,
   uploadCompletionPhotosController,
 } from "../controllers/maintenance.controller.js";
+
 import { updateProfileController } from "../controllers/profile.controller.js";
 import upload from "../middlewares/upload.middleware.js";
 
@@ -19,51 +20,36 @@ import {
 
 const router = Router();
 
-// All routes require maintenance staff authentication
-router.use(requireAuth, requireMaintenanceStaff);
-
+// Profile: All authenticated users can update their own profile
 router.patch(
   "/profile",
+  requireAuth,
   upload.single("image"),
   updateProfileController
 );
 
+// All remaining routes require maintenance staff
+router.use(requireAuth, requireMaintenanceStaff);
+
 // Dashboard
-router.get(
-  "/dashboard",
-  getMaintenanceDashboardController
-);
+router.get("/dashboard", getMaintenanceDashboardController);
 
 // Assigned issues
-router.get(
-  "/issues",
-  getAssignedIssuesController
-);
+router.get("/issues", getAssignedIssuesController);
 
 // Single assigned issue
-router.get(
-  "/issues/:id",
-  getAssignedIssueByIdController
-);
+router.get("/issues/:id", getAssignedIssueByIdController);
 
 // Update issue status
-router.patch(
-  "/issues/:id/status",
-  updateAssignedIssueStatusController
-);
+router.patch("/issues/:id/status", updateAssignedIssueStatusController);
 
 // Add work note
-router.post(
-  "/issues/:id/notes",
-  addIssueWorkNoteController
-);
+router.post("/issues/:id/notes", addIssueWorkNoteController);
 
 // Get work notes
-router.get(
-  "/issues/:id/notes",
-  getIssueWorkNotesController
-);
+router.get("/issues/:id/notes", getIssueWorkNotesController);
 
+// Completion photos
 router.post(
   "/issues/:id/completion-photos",
   upload.array("photos", 5),
