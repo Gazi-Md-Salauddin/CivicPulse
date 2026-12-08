@@ -20,7 +20,9 @@ import type { IIssue } from "@/types/issue.types";
 import TaskStatusDropdown, {
     type TaskStatusFilter,
 } from "@/components/shared/TaskStatusDropdown";
-import CategoryDropdown from "@/components/shared/Categorydropdown";
+import CategoryDropdown, {
+    type CategoryFilter,
+} from "@/components/shared/Categorydropdown";
 import PriorityDropdown, { PriorityFilter } from "@/components/shared/Prioritiesdropdown";
 import SortDropdown, { type Sort } from "@/components/shared/sortdropdown";
 
@@ -38,6 +40,7 @@ type Issue = {
     title: string;
     description: string;
     category: string;
+    categoryValue: string;
     location: string;
     date: string;
     createdAt: string;
@@ -74,6 +77,7 @@ const mapIssue = (issue: IIssue): Issue => ({
     title: issue.title,
     description: issue.description,
     category: categoryLabels[issue.category] ?? issue.category,
+    categoryValue: issue.category,
     location: issue.location_address,
 
     date: new Date(issue.created_at).toLocaleDateString("en-US", {
@@ -97,18 +101,6 @@ const mapIssue = (issue: IIssue): Issue => ({
 });
 
 // Filter Options
-const categories = [
-    "All",
-    "Road Damage",
-    "Streetlight",
-    "Drainage",
-    "Footpath",
-    "Waste Management",
-    "Public Infrastructure",
-] as const;
-
-type CategoryFilter = (typeof categories)[number];
-
 const statuses = [
     "All Status",
     "Submitted",
@@ -145,7 +137,7 @@ export default function AllIssuesPage() {
 
     // Filter States
     const [search, setSearch] = useState("");
-    const [category, setCategory] = useState<CategoryFilter>("All");
+    const [category, setCategory] = useState<CategoryFilter>("all");
     const [status, setStatus] = useState<TaskStatusFilter>("All");
     const [priority, setPriority] = useState<PriorityFilter>("All");
     const [sort, setSort] = useState<Sort>("Latest");
@@ -200,9 +192,9 @@ export default function AllIssuesPage() {
         }
 
         // Category Filter
-        if (category !== "All") {
+        if (category !== "all") {
             result = result.filter(
-                (issue) => issue.category === category
+                (issue) => issue.categoryValue === category
             );
         }
 
@@ -247,7 +239,7 @@ export default function AllIssuesPage() {
     // Reset Filters
     const resetFilters = () => {
         setSearch("");
-        setCategory("All");
+        setCategory("all");
         setStatus("All");
         setPriority("All");
         setSort("Latest");

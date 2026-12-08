@@ -1,8 +1,6 @@
-// client/src/app/(public)/incident-map/page.tsx
-
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   AlertCircle,
@@ -13,7 +11,6 @@ import {
   Filter,
   Layers,
   List,
-  LoaderCircle,
   MapPin,
   MapPinned,
   RefreshCw,
@@ -26,9 +23,12 @@ import type {
   IssueMapItem,
   MapCoordinate,
 } from "@/components/map/types";
+import CategoryDropdown, {
+  type CategoryFilter,
+} from "@/components/shared/Categorydropdown";
 
 const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
 
 const DEFAULT_CENTER: MapCoordinate = {
   latitude: 23.8103,
@@ -73,15 +73,6 @@ const statuses = [
   "closed",
 ];
 
-const categories = [
-  "all",
-  "road_damage",
-  "streetlight",
-  "drainage",
-  "footpath",
-  "waste_management",
-  "public_infrastructure",
-];
 
 function formatLabel(value: string) {
   return value
@@ -112,13 +103,14 @@ function getStatusStyle(status: string) {
 }
 
 export default function IncidentMapPage() {
+  const activeRequest = useRef<AbortController | null>(null);
   const [issues, setIssues] = useState<Issue[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("all");
-  const [category, setCategory] = useState("all");
+  const [category, setCategory] = useState<CategoryFilter>("all");
 
   const [view, setView] = useState<"map" | "list">("map");
 
@@ -129,6 +121,10 @@ export default function IncidentMapPage() {
   const limit = 20;
 
   const fetchIssues = useCallback(async () => {
+    activeRequest.current?.abort();
+    const controller = new AbortController();
+    activeRequest.current = controller;
+
     try {
       setLoading(true);
       setError("");
@@ -147,10 +143,13 @@ export default function IncidentMapPage() {
         {
           method: "GET",
           cache: "no-store",
+          signal: controller.signal,
         }
       );
 
       const result: ApiResponse = await response.json();
+
+      if (controller.signal.aborted) return;
 
       if (!response.ok) {
         throw new Error(result.message || "Unable to load incidents.");
@@ -170,13 +169,18 @@ export default function IncidentMapPage() {
         );
       }
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Something went wrong."
-      );
+      if (!controller.signal.aborted) {
+        setError(
+          err instanceof Error
+            ? err.message
+            : "Something went wrong."
+        );
+      }
     } finally {
-      setLoading(false);
+      if (activeRequest.current === controller) {
+        activeRequest.current = null;
+        setLoading(false);
+      }
     }
   }, [page, search, status, category]);
 
@@ -185,12 +189,12 @@ export default function IncidentMapPage() {
       void fetchIssues();
     }, 300);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      activeRequest.current?.abort();
+      activeRequest.current = null;
+    };
   }, [fetchIssues]);
-
-  useEffect(() => {
-    setPage(1);
-  }, [search, status, category]);
 
   const mapIssues = useMemo<IssueMapItem[]>(
     () =>
@@ -333,7 +337,10 @@ export default function IncidentMapPage() {
               />
               <input
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setPage(1);
+                }}
                 placeholder="Search incidents..."
                 className="w-full rounded-xl border border-slate-200 py-3 pl-10 pr-4 text-sm outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
               />
@@ -341,7 +348,10 @@ export default function IncidentMapPage() {
 
             <select
               value={status}
-              onChange={(e) => setStatus(e.target.value)}
+              onChange={(e) => {
+                setStatus(e.target.value);
+                setPage(1);
+              }}
               className="rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm outline-none focus:border-teal-600"
             >
               {statuses.map((item) => (
@@ -351,17 +361,13 @@ export default function IncidentMapPage() {
               ))}
             </select>
 
-            <select
+            <CategoryDropdown
               value={category}
-              onChange={(e) => setCategory(e.target.value)}
-              className="rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm outline-none focus:border-teal-600"
-            >
-              {categories.map((item) => (
-                <option key={item} value={item}>
-                  {item === "all" ? "All categories" : formatLabel(item)}
-                </option>
-              ))}
-            </select>
+              onChange={(value) => {
+                setCategory(value);
+                setPage(1);
+              }}
+            />
           </div>
 
           {(search || status !== "all" || category !== "all") && (
@@ -370,6 +376,7 @@ export default function IncidentMapPage() {
                 setSearch("");
                 setStatus("all");
                 setCategory("all");
+                setPage(1);
               }}
               className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:underline"
             >
@@ -394,11 +401,10 @@ export default function IncidentMapPage() {
             <div className="flex rounded-xl bg-slate-100 p-1">
               <button
                 onClick={() => setView("map")}
-                className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition sm:flex-none ${
-                  view === "map"
-                    ? "bg-white text-teal-700 shadow-sm"
-                    : "text-slate-500"
-                }`}
+                className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition sm:flex-none ${view === "map"
+                  ? "bg-white text-teal-700 shadow-sm"
+                  : "text-slate-500"
+                  }`}
               >
                 <MapPinned size={16} />
                 Map
@@ -406,11 +412,10 @@ export default function IncidentMapPage() {
 
               <button
                 onClick={() => setView("list")}
-                className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition sm:flex-none ${
-                  view === "list"
-                    ? "bg-white text-teal-700 shadow-sm"
-                    : "text-slate-500"
-                }`}
+                className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition sm:flex-none ${view === "list"
+                  ? "bg-white text-teal-700 shadow-sm"
+                  : "text-slate-500"
+                  }`}
               >
                 <List size={16} />
                 List

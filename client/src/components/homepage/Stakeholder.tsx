@@ -8,7 +8,6 @@ import {
   BarChart3,
   ShieldCheck,
 } from "lucide-react";
-import { motion } from "motion/react";
 
 const stakeholders = [
   {
@@ -79,10 +78,7 @@ const stakeholders = [
 export default function StakeholderSection() {
   return (
     <section className="bg-[#F3FAF8] px-4 py-20 sm:px-6 lg:py-24">
-      <motion.div initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true, amount: 0.3 }} className="container mx-auto">
+      <div className="container mx-auto">
 
         {/* Section Heading */}
         <div className="mx-auto mb-14 max-w-3xl text-center">
@@ -232,7 +228,7 @@ export default function StakeholderSection() {
 
         </div>
 
-      </motion.div>
+      </div>
     </section>
   );
 }

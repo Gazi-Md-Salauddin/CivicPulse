@@ -1,4 +1,5 @@
 "use client"
+
 import Link from "next/link";
 import {
   FilePlus2,
@@ -10,7 +11,6 @@ import {
   ClipboardCheck,
   ShieldCheck,
 } from "lucide-react";
-import { motion } from "motion/react";
 
 const steps = [
   {
@@ -58,10 +58,7 @@ const steps = [
 export default function HowItWorks() {
   return (
     <section className="bg-[#F8FAFC] px-4 py-20 sm:px-6 lg:py-24">
-      <motion.div initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true, amount: 0.3 }} className="container mx-auto">
+      <div className="container mx-auto">
 
         {/* Section Header */}
         <div className="mx-auto mb-16 max-w-3xl text-center">
@@ -193,7 +190,7 @@ export default function HowItWorks() {
 
         </div>
 
-      </motion.div>
+      </div>
     </section>
   );
 }
